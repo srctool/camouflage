@@ -1,0 +1,34 @@
+# Camouflage
+
+> A component library with one vocabulary for Kotlin (Compose Multiplatform), Flutter and the web. Components are Camo* widgets (camo-* elements on the web); a skin (Minimal, Material, Cupertino, Fluent, Carbon) decides the look and a theme supplies colors, type, shape and spacing. Switch skins without changing component code.
+
+Read the agent guide first. It lists the rules to follow when writing Camouflage code and the packages to depend on.
+
+## Start here
+- [Agent guide](https://camouflage-dev.srctool.com/guide/integrations/agent-guide-and-llms-txt): rules, packages and common jobs for AI assistants
+- [Design language](https://camouflage-dev.srctool.com/guide/foundations/design-language): the vocabulary (Appearance, Tone, Level)
+- [Theme](https://camouflage-dev.srctool.com/guide/foundations/theme): colors, type, shapes, spacing, validation, Figma naming contract
+- [Skin contract](https://camouflage-dev.srctool.com/guide/architecture/skin-contract): what a skin implements
+
+## Components
+- [Component overview](https://camouflage-dev.srctool.com/components): every Camo* component with its contract
+- [Provider and scoping](https://camouflage-dev.srctool.com/guide/architecture/provider-and-scoping): CamouflageProvider and CamouflageApp
+
+## Skins
+- [Minimal](https://camouflage-dev.srctool.com/guide/skins/minimal-skin): Camouflage's own flat, hairline dialect
+- [Material](https://camouflage-dev.srctool.com/guide/skins/material-skin): Material 3
+- [Cupertino](https://camouflage-dev.srctool.com/guide/skins/cupertino-skin): Apple HIG, with Classic and Liquid Glass surfaces
+- [Fluent](https://camouflage-dev.srctool.com/guide/skins/fluent-skin): Fluent 2, with Solid, Acrylic and Mica surfaces
+- [Carbon](https://camouflage-dev.srctool.com/guide/skins/carbon-skin): IBM Carbon
+
+## Web
+- [Getting started](https://github.com/srctool/camouflage-web/blob/main/docs/getting-started.md): install, plain HTML, React, Vue, Svelte, Angular, server rendering
+- [Element reference](https://github.com/srctool/camouflage-web/blob/main/docs/api.md): every attribute, property, event and slot
+- [Contract JSON](https://raw.githubusercontent.com/srctool/camouflage-web/main/contract/camouflage-contract.json): what every component is, as data
+
+## Optional
+- [Publishing](https://camouflage-dev.srctool.com/guide/delivery/publishing): artifacts, packages and versions
+- [Tooling](https://camouflage-dev.srctool.com/guide/integrations/tooling): tokens JSON, the camo CLI and the planned MCP server (not released)
+- [Kotlin source](https://github.com/srctool/camouflage-kotlin)
+- [Flutter source](https://github.com/srctool/camouflage-dart)
+- [Web source](https://github.com/srctool/camouflage-web)
