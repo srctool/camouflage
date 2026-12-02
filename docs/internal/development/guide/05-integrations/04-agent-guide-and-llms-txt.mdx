@@ -41,12 +41,12 @@ The assistant reads `llms.txt` first, follows the link to the guide, and then to
 
 ### 3.1 The agent guide (page text)
 
-**Camouflage in one paragraph.** Camouflage is a component library for Kotlin (Compose Multiplatform) and Flutter with one vocabulary on both. Components are `Camo*` (`CamoButton`, `CamoTextField`, `CamoDialog`, …). A **skin** decides how they look (Minimal, Material, Cupertino, Fluent, Carbon); a **theme** supplies the colors, type, shapes and spacing. The component code never changes when the skin does.
+**Camouflage in one paragraph.** Camouflage is a component library for Kotlin (Compose Multiplatform), Flutter and the web (Web Components) with one vocabulary on all three. Components are `Camo*` (`CamoButton`, `CamoTextField`, `CamoDialog`, …). A **skin** decides how they look (Minimal, Material, Cupertino, Fluent, Carbon); a **theme** supplies the colors, type, shapes and spacing. The component code never changes when the skin does.
 
 **Rules**
 
 1. **Use `Camo*` components, not Material or Cupertino widgets.** If a `Camo*` component exists for the job, use it. Don't import `material3` or Flutter's `material.dart` / `cupertino.dart` for UI inside a Camouflage app.
-2. **Put a provider at the root.** Kotlin: `CamouflageProvider(skin = …, theme = …) { … }`. Flutter: `CamouflageApp(skin: …, theme: …, darkTheme: …, home: …)`, or `CamouflageProvider` above `MaterialApp` or `WidgetsApp`. Components never take a skin or theme as a parameter. Nested providers override one part of the tree.
+2. **Put a provider at the root.** Web: `<camo-provider skin="material" scheme="light">…</camo-provider>`. Kotlin: `CamouflageProvider(skin = …, theme = …) { … }`. Flutter: `CamouflageApp(skin: …, theme: …, darkTheme: …, home: …)`, or `CamouflageProvider` above `MaterialApp` or `WidgetsApp`. Components never take a skin or theme as a parameter. Nested providers override one part of the tree.
 3. **Use the vocabulary, not styling.** The visual choices are three enums:
    - `Appearance`: `Solid`, `Soft`, `Raised`, `Outline`, `Ghost`, `Link`.
    - `Tone`: `Default`, `Error`, `Success`, `Warning`, `Info`.
@@ -72,6 +72,8 @@ The assistant reads `llms.txt` first, follows the link to the guide, and then to
 
 Versions: use the BOM on Kotlin; on Flutter pin all Camouflage packages to the same minor.
 
+**On the web** the components are elements (`<camo-button>`, `<camo-text-field>`), from `@srctool/camouflage-core` (call `import "@srctool/camouflage-core/define"`), with a skin package (`@srctool/camouflage-skin-minimal`, `-material`, `-cupertino`, `-fluent`, `-carbon`; `import ".../register"`) and `@srctool/camouflage-charts` for charts. Text values are attributes; lists and objects are properties; events are `camo-*` and the native `click`, `input` and `change`. A parameter that defaults to true is inverted (`disabled`, not `enabled`). Colors and sizes come from `--camo-*` variables. The element reference is `docs/api.md` in the web repository; don't guess attributes.
+
 **Common jobs**
 
 | Job | Do this |
@@ -91,7 +93,7 @@ Served at the docs root as `/llms.txt`. It stays under about 40 lines. Replace `
 ```text
 # Camouflage
 
-> A component library with one vocabulary for Kotlin (Compose Multiplatform) and Flutter. Components are Camo* widgets; a skin (Minimal, Material, Cupertino, Fluent, Carbon) decides the look and a theme supplies colors, type, shape and spacing. Switch skins without changing component code.
+> A component library with one vocabulary for Kotlin (Compose Multiplatform), Flutter and the web. Components are Camo* widgets (camo-* elements on the web); a skin (Minimal, Material, Cupertino, Fluent, Carbon) decides the look and a theme supplies colors, type, shape and spacing. Switch skins without changing component code.
 
 Read the agent guide first. It lists the rules to follow when writing Camouflage code and the packages to depend on.
 
@@ -112,11 +114,17 @@ Read the agent guide first. It lists the rules to follow when writing Camouflage
 - [Fluent](<docs>/guide/skins/fluent-skin): Fluent 2, with Solid, Acrylic and Mica surfaces
 - [Carbon](<docs>/guide/skins/carbon-skin): IBM Carbon
 
+## Web
+- [Getting started](https://github.com/srctool/camouflage-web/blob/main/docs/getting-started.md): install, plain HTML, React, Vue, Svelte, Angular, server rendering
+- [Element reference](https://github.com/srctool/camouflage-web/blob/main/docs/api.md): every attribute, property, event and slot
+- [Contract JSON](https://raw.githubusercontent.com/srctool/camouflage-web/main/contract/camouflage-contract.json): what every component is, as data
+
 ## Optional
 - [Publishing](<docs>/guide/delivery/publishing): artifacts, packages and versions
 - [Tooling](<docs>/guide/integrations/tooling): tokens JSON, the camo CLI and the planned MCP server (not released)
 - [Kotlin source](https://github.com/srctool/camouflage-kotlin)
 - [Flutter source](https://github.com/srctool/camouflage-dart)
+- [Web source](https://github.com/srctool/camouflage-web)
 ```
 
 ### 3.3 Where each file lives

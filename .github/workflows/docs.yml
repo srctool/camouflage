@@ -54,6 +54,19 @@ jobs:
       - run: npm ci
       - run: npm run build
 
+      # The usage site serves the web port's Storybook as its gallery, built from the web-lib submodule's commit.
+      - name: Build the web gallery into /web/
+        if: matrix.site == 'usage'
+        working-directory: ${{ github.workspace }}
+        run: |
+          git submodule update --init --depth 1 web-lib
+          cd web-lib
+          corepack enable
+          pnpm install --frozen-lockfile
+          pnpm build
+          pnpm storybook:build
+          cp -r apps/storybook/dist ../docs/usage/build/web
+
       - name: Deploy to Cloudflare Pages
         # Only the organization repo deploys; forks and pull requests have no Cloudflare secrets.
         if: github.repository == 'srctool/camouflage' && github.event_name != 'pull_request' && github.ref == 'refs/heads/main'

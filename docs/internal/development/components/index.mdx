@@ -747,3 +747,31 @@ Reduce Transparency ends every chain at the opaque surface.
 | Density | A generic `density="xs|sm|md|lg"` on the provider (CSS only), read by Carbon and Fluent before their theme's density |
 | Renderers | 60 on the web with `splitPane` and `scrollbar` |
 | Gaps | No safe triangle for the pointer path to a submenu; no scroll adapters for virtualized lists; the drawn scrollbar is not wired into the tree, table or lists; Carbon `xs` keeps 14 px text; the macOS "show scroll bars" setting is not read |
+
+#### 16. What W10 settled (srctool/camouflage-web, milestone W10) {#web-16-what-w10-settled-srctoolcamouflage-web-milestone-w10}
+
+| Finding | Decision |
+|---|---|
+| Parity | The audit found the web short of Kotlin and Flutter 0.2.0 by eight things: dock layout, document tabs, command palette, speed search, table column resizing and reordering, context menus, adaptive navigation, and drawn scrollbars inside its own containers. All were built before any release (section 17); what still differs is in `docs/parity.md` in the web repository |
+| Server rendering | Every scenario is hydrated under five skins in CI. Parents that wrote their children's state after rendering left server-rendered radios, chips, tabs, navigation, steps and button groups wrong; they now offer it as context, which a server resolves too. Groups are defined before their items |
+| Pointer and blur on a server | Read by CSS in the provider, so Fluent and Carbon no longer draw touch sizes and then shrink |
+| What a server cannot draw | Top layer, property data, a textarea's text, a select's label (set `selected-label`), a top bar's title content, breadcrumb, and what is measured or counts children |
+| Accessibility | Tab and a drawn focus checked for every operable component; Fluent's and Carbon's shadow focus rings now survive forced colors. VoiceOver, NVDA and TalkBack passes are still to be done by a person |
+| Size | A budget per element (89) beside the per-entry ones; one button bundles to about 11 kB in Vite and webpack |
+| Release | Nothing published. `release.yml` stays a dry run; the checklist and rollback are in `docs/publishing.md`; packing and installing into plain, React and Vue projects is `pnpm install-check` |
+| Docs | Getting started (plain, React, Vue, Svelte, Angular), a generated element reference, web pages and the Storybook gallery on the usage site, and web in the agent guide and `llms.txt` |
+
+#### 17. What the desktop tools settled (srctool/camouflage-web#91) {#web-17-what-the-desktop-tools-settled-srctoolcamouflage-web91}
+
+| Finding | Decision |
+|---|---|
+| Order of release | Nothing is published until the audit's gaps are closed; they now are. Releases stay `0.x.y-alpha.N` until the owner sets `camouflage.parity` |
+| Elements | `camo-context-menu-area`, `camo-adaptive-navigation`, `camo-highlighted-text` (with `camoMatch`), `camo-document-tabs`, `camo-command-palette`, `camo-dock-layout` with `camo-tool-window`; `speed-search` on menu, tree and data table; `column-controls` on the data table |
+| State | The app owns what the user arranges, as plain data: tab order and pins, `columnState`, the dock's `snapshot()` and `apply()`, the palette's `recent`. Closing a document tab only asks |
+| Slots | Items find their group through slots; a tool window names its own slot. The contract check reads the same names |
+| Adaptive navigation | The first client render repeats what the server drew, then follows the window size class, or hydration fails |
+| Scrollbars | `camo-scrollbar` has an `embedded` mode (no tab stop, no role) used inside the data table, select list and menu. A tree or paged list still needs the app's own `camo-scrollbar` |
+| Menus | A menu taller than the room below or above its anchor is clamped inside the window, covering the anchor, and scrolls. WebKit needs an explicit `scrollIntoView` for the focused entry |
+| Server rendering | The dock's windows and the adaptive navigation's final shape need script |
+| Size | Core is about 75 kB gzipped (budget 83 kB) |
+| Gaps | No dividers between windows stacked on an edge; no per-tab or per-column actions for assistive technology; speed search strings are English; the command palette's list is not virtualized |
