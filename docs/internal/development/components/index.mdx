@@ -774,4 +774,7 @@ Reduce Transparency ends every chain at the opaque surface.
 | Menus | A menu taller than the room below or above its anchor is clamped inside the window, covering the anchor, and scrolls. WebKit needs an explicit `scrollIntoView` for the focused entry |
 | Server rendering | The dock's windows and the adaptive navigation's final shape need script |
 | Size | Core is about 75 kB gzipped (budget 83 kB) |
-| Gaps | No dividers between windows stacked on an edge; no per-tab or per-column actions for assistive technology; speed search strings are English; the command palette's list is not virtualized |
+| Stacked windows | A divider between two windows on one edge moves the line (pointer and arrows). The shares are the snapshot's optional `weights`; an older snapshot loads and shares equally |
+| Words | Speed search, the command palette, document tabs and the data table's header menu take their words from `components.speedSearch`, `commandPalette`, `documentTabs` and `dataTable`. They are text, not CSS values: written plainly, quoted into custom properties, read back with `themeString`; `{count}` stands for a number. An attribute on the element wins |
+| Actions for assistive technology | Every tab's menu offers Close, Pin or Unpin and Move earlier or later after the app's own entries; a column header's menu offers Move earlier and later. Checked in the browser, not yet with VoiceOver, NVDA or TalkBack |
+| Gaps | The command palette's list is not virtualized; screen-reader passes on real devices |
